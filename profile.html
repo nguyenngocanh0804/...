@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XIN CHÀO!</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-color: #ffb6c1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* --- MÂY --- */
+  .cloud {
+    position: absolute;
+    width: 120px;
+    height: 60px;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.9;
+  }
+
+  .cloud::before,
+  .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    width: 80px;
+    height: 80px;
+    top: -20px;
+    border-radius: 50%;
+  }
+
+  .cloud::before { left: 10px; }
+  .cloud::after { right: 10px; }
+
+  @keyframes cloudInLeft {
+    0% { transform: translateX(-300px); opacity: 0; }
+    80% { opacity: 1; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes cloudInRight {
+    0% { transform: translateX(300px); opacity: 0; }
+    80% { opacity: 1; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  .cloud.left {
+    top: 30%;
+    left: 20%;
+    animation: cloudInLeft 2s ease-out forwards;
+  }
+
+  .cloud.right {
+    top: 60%;
+    right: 20%;
+    animation: cloudInRight 2s ease-out 0.3s forwards;
+  }
+
+  /* --- CON THỎ --- */
+  .bunny {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    background: white;
+    border-radius: 100px 100px 80px 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    animation: wave 1s ease-in-out infinite;
+    z-index: 10;
+  }
+
+  .ear {
+    position: absolute;
+    width: 60px;
+    height: 120px;
+    background: white;
+    border-radius: 50px;
+    top: -90px;
+  }
+
+  .ear::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 80px;
+    background: pink;
+    border-radius: 50px;
+    left: 15px;
+    top: 20px;
+  }
+
+  .ear.left { left: 20px; transform: rotate(-10deg); }
+  .ear.right { right: 20px; transform: rotate(10deg); }
+
+  .eye {
+    width: 20px;
+    height: 20px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 100px;
+  }
+
+  .eye.left { left: 60px; }
+  .eye.right { right: 60px; }
+
+  .nose {
+    width: 20px;
+    height: 15px;
+    background: pink;
+    position: absolute;
+    top: 130px;
+    border-radius: 50% 50% 70% 70%;
+  }
+
+  .hand {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    bottom: 20px;
+  }
+
+  .hand.left { left: 30px; }
+  .hand.right { right: 30px; animation: waveHand 1s ease-in-out infinite alternate; }
+
+  @keyframes waveHand {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(20deg); }
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* --- CHỮ “XIN CHÀO!” --- */
+  .hello {
+    margin-top: 20px;
+    font-size: 52px;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    gap: 5px;
+  }
+
+  .hello span {
+    opacity: 0;
+    animation: fadeIn 0.5s forwards, shimmer 1.2s infinite;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { color: #ffffff; text-shadow: 0 0 10px #fff; }
+    50% { color: #ffd700; text-shadow: 0 0 20px #fff5b1; }
+    100% { color: #ffffff; text-shadow: 0 0 10px #fff; }
+  }
+</style>
+</head>
+<body>
+  <div class="cloud left"></div>
+  <div class="cloud right"></div>
+
+  <div class="bunny">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="nose"></div>
+    <div class="hand left"></div>
+    <div class="hand right"></div>
+  </div>
+
+  <div class="hello" id="hello"></div>
+
+<script>
+  // Hiện từng chữ "XIN CHÀO!" dần dần
+  const text = "XIN CHÀO!";
+  const helloEl = document.getElementById("hello");
+
+  text.split("").forEach((char, i) => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.style.animationDelay = `${i * 0.25}s`;
+    helloEl.appendChild(span);
+  });
+
+  // Sau 3 giây tự động chuyển sang GitHub
+  setTimeout(() => {
+    window.location.href = "https://github.com/nguyenngocanh0804"; // 🔗 Đổi link này
+  }, 4000);
+</script>
+</body>
+</html>
